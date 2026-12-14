@@ -4,16 +4,27 @@
 int main()
 {
     int n;
-    printf("enetr the num : ");
+    printf("enter the num : ");
     scanf("%d", &n);
 
+    int r;
     int i = 1;
     while (i <= n)
     {
-        i = n % 10;
+        r = n % 10;
+        
+        r = n / 10;
+        r = n % 10;
+        prinf
+
+
+
+        i++;
+        
+    
     }
-    i++;
-    printf("%d", i);
+    
+    
 
     return 0;
 }
