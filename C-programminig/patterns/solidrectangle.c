@@ -15,7 +15,7 @@ int main()
             printf("* ", n);
         }
         printf("\n"); // next line
-    }
+    }  /*djjdjsdvbjjbjksdvjkvjkl */
 
     return 0;
 }
