@@ -6,10 +6,10 @@
     int m;
     printf("enter a num of colunm: ");
     scanf("%d",&m);
-    int i;
+    int i,j;
 
     for(i=1;i<=n;i++){
-        for(i=1;i<=m;i++){
+        for(j=1;j<=m;j++){
             printf("*");
         }
         printf("\n");
