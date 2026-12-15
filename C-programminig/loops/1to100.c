@@ -11,7 +11,7 @@ int main(){
 
     int i;
     for(i=1;i<=5;i++){
-        printf("hello ");
+        printf("hello \n");
     }
     // //int i = 10; // initialize i
     // printf("Value of i: %d\n", i);   // prints the value
