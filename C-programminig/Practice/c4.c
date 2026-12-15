@@ -1,7 +1,5 @@
 #include <stdio.h>
-
-int main(void)
-{
+ int main (){
     int n;
 
     printf("enter a num of star u want : ");
