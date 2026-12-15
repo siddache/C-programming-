@@ -4,7 +4,7 @@
     printf("enter a num of star u want : ");
     scanf("%d",&n);
 
-    for(i=0;i<=5;i++){
+    for(i=1;i<=5;i++){
         printf("*");
         
     }
