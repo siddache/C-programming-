@@ -6,7 +6,7 @@
 
     for(i=0;n<10;i++){
         printf("*");
-        break;
+        
     }
     
      return 0;
