@@ -5,7 +5,7 @@
     scanf("%d",n);
 
     for(i=0;n<10;i++){
-        printf("*");
+        printf("*",n);
         
     }
     
