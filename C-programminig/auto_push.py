@@ -19,27 +19,7 @@ from watchdog.events import FileSystemEventHandler
 from watchdog.observers import Observer
 
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-
-
-def find_repo_dir() -> Path:
-    """Find the Git worktree root containing this script."""
-    try:
-        result = subprocess.run(
-            ["git", "-C", str(SCRIPT_DIR), "rev-parse", "--show-toplevel"],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-    except FileNotFoundError as exc:
-        raise RuntimeError("Git is not installed or is not on PATH.") from exc
-    if result.returncode != 0:
-        message = result.stderr.strip() or "Git repository root could not be determined."
-        raise RuntimeError(message)
-    return Path(result.stdout.strip()).resolve()
-
-
-REPO_DIR = find_repo_dir()
+REPO_DIR = Path(__file__).resolve().parent
 DEBOUNCE_SECONDS = float(os.environ.get("AUTO_PUSH_DEBOUNCE_SECONDS", "3"))
 GIT_TIMEOUT_SECONDS = int(os.environ.get("AUTO_PUSH_GIT_TIMEOUT_SECONDS", "60"))
 IGNORED_DIRS = {
@@ -177,21 +157,17 @@ def current_branch() -> str | None:
 
 
 def working_paths() -> tuple[list[str] | None, str | None]:
-    """List staged, unstaged, and untracked paths for an automatic sync."""
-    # Disabling rename detection returns both sides of a rename so staging
-    # with `git add -A` includes deletions and new paths.
-    staged = run_git(["diff", "--cached", "--no-renames", "--name-only", "-z"], retries=0)
+    """List only unstaged/untracked paths so automatic staging is scoped."""
+    # Disabling rename detection returns both sides of a rename so `git add -A`
+    # can stage the old-path deletion as well as the new-path addition.
     modified = run_git(["diff", "--no-renames", "--name-only", "-z"], retries=0)
     untracked = run_git(["ls-files", "--others", "--exclude-standard", "-z"], retries=0)
-    if staged.returncode != 0:
-        return None, error_text(staged)
     if modified.returncode != 0:
         return None, error_text(modified)
     if untracked.returncode != 0:
         return None, error_text(untracked)
 
-    paths = set(filter(None, staged.stdout.split("\0")))
-    paths.update(filter(None, modified.stdout.split("\0")))
+    paths = set(filter(None, modified.stdout.split("\0")))
     paths.update(filter(None, untracked.stdout.split("\0")))
     return sorted(paths), None
 
@@ -203,6 +179,15 @@ def is_sensitive(path: str) -> bool:
         or name.startswith(".env.")
         or name.endswith(SENSITIVE_FILE_SUFFIXES)
     )
+
+
+def has_staged_changes() -> tuple[bool | None, str | None]:
+    result = run_git(["diff", "--cached", "--quiet"], retries=0)
+    if result.returncode == 0:
+        return False, None
+    if result.returncode == 1:
+        return True, None
+    return None, error_text(result)
 
 
 def commit_message(paths: list[str]) -> str:
@@ -343,6 +328,14 @@ class RepoChangeHandler(FileSystemEventHandler):
                 remote = run_git(["remote", "get-url", "origin"], retries=0)
                 if remote.returncode != 0:
                     report("Remote 'origin' is not configured; automatic push is paused.")
+                    return
+
+                staged, staged_error = has_staged_changes()
+                if staged is None:
+                    report(f"Cannot inspect staged changes: {staged_error}")
+                    return
+                if staged:
+                    report("Manually staged changes detected; automatic commit is paused to preserve them.")
                     return
 
                 paths, path_error = working_paths()
