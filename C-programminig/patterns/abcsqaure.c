@@ -5,6 +5,10 @@ int main()
     int n ;
     printf("enter a numbers to print alphabet : ");
     scanf("%d",&n);
+    // ! A B C D 
+    // ! A B C D 
+    // ! A B C D 
+    // ! A B C D 
 
     for(int i=1 ; i <= n ; i++  ){
         int a=1;
