@@ -5,10 +5,12 @@ int main (){
     scanf("%d",&n);
 
     int i , j;
-    for(i=1;i<=n;i++){ // i=1, 
-        for(j=1;j<=n+1-i;j++){
-            j=j/2!=0; // ! j =1
-            printf("%d",j);
+    for(i=1;i<=n;i++){
+        int a=1;
+        for(j=1;j<=n;j++){
+            // ! j =1
+            printf("%d",a);
+            a=n+2;
         }
         printf("\n");
     }
