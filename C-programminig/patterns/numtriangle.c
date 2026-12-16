@@ -6,7 +6,7 @@ int main (){
 
     int i , j;
     for(i=1;i<=n;i++){
-        for(j=1;i<=j;j++){
+        for(j=1;i<=i;j++){
             printf("%d",j);
         }
         printf("\n");
