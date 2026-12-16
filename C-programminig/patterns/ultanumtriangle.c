@@ -5,8 +5,8 @@ int main (){
     scanf("%d",&n);
 
     int i , j;
-    for(i=1;i<=n;i++){
-        for(j=1;j<=n+1-i;j++){
+    for(i=1;i<=n;i++){ // i=1, 
+        for(j=1;j<=n+1-i;j++){ // ! j =1
             printf("%d",j);
         }
         printf("\n");
