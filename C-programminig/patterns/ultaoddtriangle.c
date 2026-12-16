@@ -10,7 +10,7 @@ int main (){
         for(j=1;j<=i;j++){
             
             printf("%d",a);
-            a=n+2;
+            a=a+2;
         }
         printf("\n");
     }
