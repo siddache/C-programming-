@@ -5,7 +5,7 @@ int main()
     printf("enter hte num of rows : ");
     scanf("%d",&n);
 
-    
+    int nst = 1;
     for (int i =1; i<=n;i++){
         for(int j =1 ; j<=n-i;j++){
             printf(" ");
