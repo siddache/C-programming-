@@ -20,6 +20,7 @@ int main()
         int a=1;
         for(int r =1;r<=i-1;r++){
             printf("%d",r);
+            a--;
         }
         a=n-i;
         printf("\n");
