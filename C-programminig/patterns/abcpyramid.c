@@ -12,8 +12,9 @@ int main()
         }
         for(int k =1;k<=n;k++){
             printf("%c",nst);
+            nst=nst+1;
         }
-        nst=nst+1;
+        
         printf("\n");
     }
     return 0;
