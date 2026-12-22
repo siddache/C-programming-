@@ -8,7 +8,7 @@ int main()
     int nst = 1;
     for (int i = 1; i <= n; i++)
     {
-        for (int j=1; j <= n - i; j++)
+        for (int j = 1; j <= n - i; j++)
         {
             printf(" ");
         }
@@ -17,12 +17,13 @@ int main()
             printf("%d", k);
         }
         nst = nst + 1;
-        int a=1;
-        for(int r =1;r<=i-1;r++){
-            printf("%d",r);
-            a--;
+        int a = i - 1;
+        for (int r = 1; r <= a; r++)
+        {
+            printf("%d", r);
         }
-        a=n-i;
+        
+
         printf("\n");
     }
     return 0;
