@@ -19,7 +19,25 @@ from watchdog.events import FileSystemEventHandler
 from watchdog.observers import Observer
 
 
-REPO_DIR = Path(__file__).resolve().parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+
+
+def discover_repository_dir() -> Path:
+    """Return the worktree root, including when the script lives in a subdirectory."""
+    result = subprocess.run(
+        ["git", "-C", str(SCRIPT_DIR), "rev-parse", "--show-toplevel"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode == 0:
+        top_level = result.stdout.strip()
+        if top_level:
+            return Path(top_level).resolve()
+    return SCRIPT_DIR
+
+
+REPO_DIR = discover_repository_dir()
 DEBOUNCE_SECONDS = float(os.environ.get("AUTO_PUSH_DEBOUNCE_SECONDS", "3"))
 GIT_TIMEOUT_SECONDS = int(os.environ.get("AUTO_PUSH_GIT_TIMEOUT_SECONDS", "60"))
 IGNORED_DIRS = {
@@ -70,7 +88,7 @@ def report(message: str) -> None:
     line = f"{time.strftime('%Y-%m-%d %H:%M:%S')}  {message}"
     print(line, flush=True)
     try:
-        with (REPO_DIR / "auto_push.log").open("a", encoding="utf-8") as log:
+        with (SCRIPT_DIR / "auto_push.log").open("a", encoding="utf-8") as log:
             log.write(line + "\n")
     except OSError:
         # Console output is still useful if the log cannot be created.
