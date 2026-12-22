@@ -13,9 +13,10 @@ int main()
         for(int k=1;k<=nst;k++){
             
             printf("*");
-            nst=nst+2;
-            nst++;
+            
+            
         }
+        nst=nst+2;
         printf("\n");
     }
     return 0;
