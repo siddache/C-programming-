@@ -18,12 +18,12 @@ int main()
         }
         nst = nst + 1;
         int a = i - 1;
-        for (int r = 1; r <= a; r++)
+        for (int r = 1; r <=i-1; r++)
         {
             printf("%d", a);
             a--;
         }
-        a++;
+        
         
 
         printf("\n");
