@@ -10,7 +10,7 @@ int main (){
             printf(" ");
         }
         for(int k;k<=nst;k++){
-            printf("%d",k);
+            printf("%d",nst);
         }
         nst=nst+2;
         printf("\n");
