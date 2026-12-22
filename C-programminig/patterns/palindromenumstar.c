@@ -7,7 +7,7 @@ int main (){
     int nst=1;
     for(int i =1;i<=n;i++){
         for(int j ;j<=n-i;j++){
-            printf("%",);
+            printf(" ");
         }
         for(int k;k<=nst;k++){
             printf("%d",k);
