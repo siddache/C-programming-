@@ -23,7 +23,7 @@ int main()
             printf("%d", a);
             a--;
         }
-        a--;
+        a++;
         
 
         printf("\n");
