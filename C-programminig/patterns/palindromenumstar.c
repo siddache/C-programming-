@@ -21,9 +21,10 @@ int main()
         for (int r = 1; r <= a; r++)
         {
             printf("%d", a);
-            
+            a--;
         }
         a--;
+        
 
         printf("\n");
     }
