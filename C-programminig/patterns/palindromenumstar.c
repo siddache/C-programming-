@@ -9,7 +9,7 @@ int main (){
         for(int j ;j<=n-i;j++){
             printf(" ");
         }
-        for(int k;k<=nst;k++){
+        for(int k=1;k<=nst;k++){
             printf("%d",nst);
         }
         nst=nst+2;
