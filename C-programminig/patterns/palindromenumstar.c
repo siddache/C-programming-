@@ -16,7 +16,7 @@ int main()
         {
             printf("%d", k);
         }
-        nst = nst + 2;
+        nst = nst + 1;
         printf("\n");
     }
     return 0;
