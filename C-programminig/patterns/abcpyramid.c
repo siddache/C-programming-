@@ -16,7 +16,7 @@ int main()
         {
             printf("%c ", 'A' + k - 1);
         }
-        nst = nst + 1;
+        nst = nst + 2;
 
         printf("\n");
     }
