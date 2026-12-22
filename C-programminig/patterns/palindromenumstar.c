@@ -18,7 +18,7 @@ int main()
         }
         nst = nst + 1;
         int a=1;
-        for(int r =1;r<=a;r++){
+        for(int r =1;r<=a-1;r++){
             printf("%d",r);
         }
         a=n-i;
