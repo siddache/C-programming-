@@ -14,7 +14,7 @@ int main()
         }
         for (int k = 1; k <= nst; k++)
         {
-            printf("%c ", 'A' + k - 1);
+            printf("%c", 'A' + k - 1);
         }
         nst = nst + 2;
 
