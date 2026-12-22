@@ -17,6 +17,11 @@ int main()
             printf("%d", k);
         }
         nst = nst + 1;
+        int a=1;
+        for(int r =1;r<=a;r++){
+            printf("%d",r);
+        }
+        a=n-i;
         printf("\n");
     }
     return 0;
