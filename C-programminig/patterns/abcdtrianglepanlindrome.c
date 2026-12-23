@@ -16,7 +16,7 @@ int main()
         }
         int a=i-1;
         for(int s =1 ; s<=i-1;s++){
-            char ch = (char)(s+1);
+            char ch = (char)(a+1);
             printf("%c",ch);
 
             a--;
