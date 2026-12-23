@@ -13,11 +13,8 @@ int main()
         for(int k=1;k<=i;k++){
             printf("%c",'A'+k-1);
         }
-        int a=i-1;
-        for(int s =1 ; s<=i-1;s++){
-            printf("%c",'A'+s-1);
-
-            a--;
+        for(int s=1;s>=1;s--){
+            printf("%c",s+64);
         }
         
         
