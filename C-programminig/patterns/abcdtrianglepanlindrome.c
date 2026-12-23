@@ -11,7 +11,7 @@ int main()
         }
         
         for(int k=1;k<=i;k++){
-            prinft("%c",'A'+k-1);
+            printf("%c",'A'+k-1);
         }
         
         printf("\n");
