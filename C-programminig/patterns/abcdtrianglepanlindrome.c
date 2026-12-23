@@ -15,7 +15,7 @@ int main()
         }
         int a=i-1;
         for(int s =1 ; s<=i-1;s++){
-            printf("%c",' A '+s-1);
+            printf("%c",'A'+s-1);
 
             a--;
         }
