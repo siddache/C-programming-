@@ -13,9 +13,10 @@ int main()
         for(int k=1;k<=i;k++){
             printf("%c",k+64);
         }
-        // for(int s=1;s>=1;s--){
-        //     printf("%c",s+64);
-        // }
+        int a =i-1;
+        for(int s=1;s>=1;s--){
+            printf("%c",a+64);
+        }
         
         
         printf("\n");
