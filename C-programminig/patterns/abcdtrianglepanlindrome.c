@@ -11,13 +11,11 @@ int main()
         }
         
         for(int k=1;k<=i;k++){
-            char ch = (char)(k+1);
-            printf("%c",ch);
+            printf("%c",'A'+k-1);
         }
         int a=i-1;
         for(int s =1 ; s<=i-1;s++){
-            char ch = (char)(a+1);
-            printf("%c",ch);
+            printf("%c",'A'+s-1);
 
             a--;
         }
