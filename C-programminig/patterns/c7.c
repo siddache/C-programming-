@@ -5,7 +5,7 @@ int main(){
     scanf("%d",&n);
 
     for(int i =1;i<=n;i++){
-        int a=i-1;
+        
         for (int i = 1; i <= n; i++) {
         for (int j = i; j >= 1; j--) {
             printf("%c ", j + 64);
