@@ -14,7 +14,7 @@ int main()
             printf("%c",k+64);
         }
         int a =i-1;
-        for(int s=1;s>=1;s--){
+        for(int s=1;s>=a;s--){
             printf("%c",a+64);
         }
         
